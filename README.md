@@ -24,7 +24,7 @@ The scripts were tested in Stata 19. Install the Stata Journal commands for pseu
 net install st0202_1, from("https://www.stata-journal.com/software/sj15-3")
 ```
 
-The FPM scripts also use [Paul Lambert's Stata packages](https://pclambert.net/software/stpm3/). We tested **stpm3 1.16 (10 August 2026)** and **standsurv 1.11 (14 October 2026)**. Put copies obtained from the package author in `stata-packages/stpm3/` and `stata-packages/standsurv/`. The scripts look in those folders first. We did not include the packages in this repository. The older SSC versions tested here (stpm3 1.14 and standsurv 1.08) did not run the Stata FPM validation. Use the R FPM scripts if you do not have the tested Stata versions.
+The FPM scripts also use [Paul Lambert's Stata packages](https://pclambert.net/software/stpm3/). Install `gensplines` with `ssc install gensplines`. We tested **stpm3 1.16 (10 August 2026)** and **standsurv 1.11 (14 October 2026)**. Put copies obtained from the package author in `stata-packages/stpm3/` and `stata-packages/standsurv/`. The scripts look in those folders first. We did not include the packages in this repository. The older SSC versions tested here (stpm3 1.14 and standsurv 1.08) did not run the Stata FPM validation. Use the R FPM scripts if you do not have the tested Stata versions.
 
 ### R
 
@@ -36,4 +36,4 @@ If you run a script from the terminal in a new session, load the restored librar
 Rscript -e 'renv::load(); source("code/fine-gray/02_validate.R")'
 ```
 
-To validate a newly fitted model from the terminal, add `--args fits/r` to that command. In Stata, for example, use `do "code/fine-gray/02_validate.do" "fits/stata"`.
+To validate a newly fitted model from the terminal, add `fits/r` after the closing quote. In Stata, for example, use `do "code/fine-gray/02_validate.do" "fits/stata"`.
