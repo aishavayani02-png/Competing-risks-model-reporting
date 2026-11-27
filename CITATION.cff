@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using the code or materials."
+title: "Reporting competing risks prognostic models"
+authors:
+  - given-names: Aisha
+    family-names: Vayani
+repository-code: "https://github.com/aishavayani02-png/Competing-risks-model-reporting"

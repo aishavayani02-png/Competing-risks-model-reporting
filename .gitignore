@@ -1,0 +1,11 @@
+/data/*.dta
+/fits/
+/stata-packages/
+*.log
+*.smcl
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+~$*
