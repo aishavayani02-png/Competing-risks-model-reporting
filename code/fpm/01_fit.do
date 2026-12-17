@@ -15,19 +15,19 @@ use "data/development.dta", clear
 fvset base 1 stage
 fvset base 1 sex
 
-* Age and log time use cubic splines. The time boundaries are in years.
+* Use the default event-time knots for each cause, with 3 df for each time spline.
 stset surv_mm, failure(status == 1) id(id) exit(time 60) scale(12)
 stpm3 i.stage i.sex @rcs(age, df(3) winsor(2.5 97.5)) ///
     i.stage#@rcs(age, df(3) winsor(2.5 97.5)) i.stage#i.sex, ///
-    df(3) bknots(0.25 5) splinetype(rcs) ///
-    tvc(i.stage @rcs(age, df(3) winsor(2.5 97.5))) dftvc(3) bknotstvc(0.25 5) ///
+    df(3) splinetype(rcs) ///
+    tvc(i.stage @rcs(age, df(3) winsor(2.5 97.5))) dftvc(3) ///
     scale(lncumhazard) initvaluesloop iter(100)
 estimates save "fits/stata/fpm-cancer.ster", replace
 
 stset surv_mm, failure(status == 2) id(id) exit(time 60) scale(12)
 stpm3 i.stage i.sex @rcs(age, df(3) winsor(2.5 97.5)) ///
     i.stage#i.sex i.stage#@rcs(age, df(3) winsor(2.5 97.5)), ///
-    df(3) bknots(0.25 5) splinetype(rcs) ///
-    tvc(i.stage @rcs(age, df(3) winsor(2.5 97.5))) dftvc(3) bknotstvc(0.25 5) ///
+    df(3) splinetype(rcs) ///
+    tvc(i.stage @rcs(age, df(3) winsor(2.5 97.5))) dftvc(3) ///
     scale(lncumhazard) initvaluesloop iter(100)
 estimates save "fits/stata/fpm-other.ster", replace

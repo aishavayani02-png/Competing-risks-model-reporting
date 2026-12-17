@@ -17,20 +17,20 @@ age <- pmin(pmax(data$age, 37), 87)
 data[c("age1", "age2", "age3")] <- ns(age, knots = c(64, 74),
                                      Boundary.knots = c(37, 87))
 
-# Within each cause, the baseline and time-dependent terms share knots.
+# Use the Stata event-time knots. Both causes have boundaries at 0.5 and 59.5 months.
 cancer <- stpm2(Surv(time, cancer_death) ~ stage * (age1 + age2 + age3 + sex),
   data = data, link.type = "PH",
   smooth.formula = ~
-    nsx(log(time), knots = log(c(0.375, 1.125)), Boundary.knots = log(c(0.25, 5))) +
+    nsx(log(time), knots = log(c(4.5, 13.5) / 12), Boundary.knots = log(c(0.5, 59.5) / 12)) +
     (regional + distant + age1 + age2 + age3):
-    nsx(log(time), knots = log(c(0.375, 1.125)), Boundary.knots = log(c(0.25, 5))))
+    nsx(log(time), knots = log(c(4.5, 13.5) / 12), Boundary.knots = log(c(0.5, 59.5) / 12)))
 
 other <- stpm2(Surv(time, other_death) ~ stage * (age1 + age2 + age3 + sex),
   data = data, link.type = "PH",
   smooth.formula = ~
-    nsx(log(time), knots = log(c(15.5 / 12, 38.5 / 12)), Boundary.knots = log(c(0.25, 5))) +
+    nsx(log(time), knots = log(c(15.5, 38.5) / 12), Boundary.knots = log(c(0.5, 59.5) / 12)) +
     (regional + distant + age1 + age2 + age3):
-    nsx(log(time), knots = log(c(15.5 / 12, 38.5 / 12)), Boundary.knots = log(c(0.25, 5))))
+    nsx(log(time), knots = log(c(15.5, 38.5) / 12), Boundary.knots = log(c(0.5, 59.5) / 12)))
 
 # These local fits retain development data.
 dir.create("fits/r", recursive = TRUE, showWarnings = FALSE)
