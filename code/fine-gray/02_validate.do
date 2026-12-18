@@ -17,10 +17,7 @@ replace age_rcs2 = age_rcs2 - (60 - 43)^3 / (84 - 43)^2
 
 estimates use "`model_dir'/fine-gray.ster"
 local baseline_cif12m = e(baseline_cif12m)
-if missing(`baseline_cif12m') {
-    display as error "Use the saved fit that contains the 12-month baseline CIF."
-    exit 498
-}
+
 predict double xb, xb
 generate double predicted_cif1 = 1 - (1 - `baseline_cif12m')^exp(xb)
 
