@@ -20,11 +20,8 @@ stcrreg c.age_rcs1 c.age_rcs2 c.age_rcs3 ib1.stage ib1.sex ///
     compete(status == 2)
 * Store the baseline CIF for a 60-year-old man with localised disease.
 quietly predict double baseline_cif, basecif
-program define store_baseline_cif, eclass
-    foreach t in 4 8 12 {
-        quietly summarize baseline_cif if e(sample) & _t <= `t', meanonly
-        ereturn scalar baseline_cif`t'm = r(max)
-    }
-end
-store_baseline_cif
+foreach t in 4 8 12 {
+    quietly summarize baseline_cif if e(sample) & _t <= `t', meanonly
+    ereturn scalar baseline_cif`t'm = r(max)
+}
 estimates save "fits/stata/fine-gray.ster", replace
