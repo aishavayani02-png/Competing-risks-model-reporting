@@ -1,14 +1,7 @@
 * Apply the published cause-specific models without refitting.
 version 19.0
 clear all
-discard
 set more off
-set type double
-
-capture adopath ++ "stata-packages/stpm3"
-capture adopath ++ "stata-packages/standsurv"
-args model_dir
-if "`model_dir'" == "" local model_dir "model-objects/stata"
 
 use "data/validation.dta", clear
 fvset base 1 stage
