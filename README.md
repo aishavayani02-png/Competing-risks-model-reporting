@@ -1,6 +1,6 @@
 # Reporting competing risks prognostic models
 
-This repository accompanies our paper on reporting models so that others can reproduce the cumulative incidence function (CIF) and apply the fitted model to new data. The example uses colon cancer data and predicts the risk of cancer death within five years, with death from other causes as a competing event.
+This repository accompanies our paper on reporting models so that others can reproduce the cumulative incidence function (CIF) and apply the fitted model to new data. The example uses colon cancer data and predicts the risk of cancer death within one year, with death from other causes as a competing event.
 
 - [code](code/) has the data preparation, model fitting and validation scripts in Stata and R.
 - [model-objects](model-objects/) has the saved fits and instructions for using them without refitting.
@@ -12,7 +12,7 @@ This repository accompanies our paper on reporting models so that others can rep
 2. **To use the saved fits**, follow the [model instructions](model-objects/README.md). There is no need to run a fitting script.
 3. **To refit the models**, run `01_fit` in the relevant model folder. It saves the new fits under `fits/` without changing the published files. Pass `fits/stata` or `fits/r` to `02_validate` to use those new fits.
 
-Run the scripts from the main repository folder. The validation scripts print the mean predicted five-year CIF and an estimate of the observed CIF. They do not make plots or save individual predictions.
+Run the scripts from the main repository folder. The models are fitted using up to 60 months of follow-up. The validation scripts print the mean predicted one-year CIF and an estimate of the observed CIF for the 1985-1994 cohort. They do not make plots or save individual predictions.
 
 ## Software
 

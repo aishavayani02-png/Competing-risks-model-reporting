@@ -13,5 +13,5 @@ preserve
     save "data/development.dta", replace
 restore
 
-keep if inrange(year, 1985, 1990)
+keep if inrange(year, 1985, 1994)
 save "data/validation.dta", replace

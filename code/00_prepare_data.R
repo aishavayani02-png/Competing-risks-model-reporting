@@ -7,6 +7,6 @@ data$year <- data$yydx
 data <- data[c("id", "year", "surv_mm", "status", "age", "sex", "stage")]
 
 development <- subset(data, year >= 1975 & year <= 1984)
-validation <- subset(data, year >= 1985 & year <= 1990)
+validation <- subset(data, year >= 1985 & year <= 1994)
 write_dta(development, "data/development.dta")
 write_dta(validation, "data/validation.dta")

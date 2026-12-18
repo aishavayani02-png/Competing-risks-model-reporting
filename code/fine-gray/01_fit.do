@@ -7,7 +7,7 @@ set type double
 capture mkdir "fits"
 capture mkdir "fits/stata"
 use "data/development.dta", clear
-stset surv_mm, failure(status == 1) id(id) exit(time 60) scale(12)
+stset surv_mm, failure(status == 1) id(id) exit(time 60)
 
 * Age is in years. Centre the spline terms at age 60.
 mkspline age_rcs = age, cubic knots(43 65 74 84)
@@ -21,9 +21,9 @@ stcrreg c.age_rcs1 c.age_rcs2 c.age_rcs3 ib1.stage ib1.sex ///
 * Store the baseline CIF for a 60-year-old man with localised disease.
 quietly predict double baseline_cif, basecif
 program define store_baseline_cif, eclass
-    foreach t in 1 3 5 {
+    foreach t in 4 8 12 {
         quietly summarize baseline_cif if e(sample) & _t <= `t', meanonly
-        ereturn scalar baseline_cif`t' = r(max)
+        ereturn scalar baseline_cif`t'm = r(max)
     }
 end
 store_baseline_cif

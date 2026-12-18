@@ -20,8 +20,8 @@ x <- model.matrix(~ (age1 + age2 + age3) * stage + sex, data = data)[, -1]
 
 # The first column returned by predict is event time, in months.
 risks <- predict(fit, cov1 = x)
-predicted_cif5 <- risks[max(which(risks[, 1] <= 60)), -1]
+predicted_cif1 <- risks[max(which(risks[, 1] <= 12)), -1]
 
 observed <- cuminc(pmin(data$surv_mm, 60), data$event)
-observed_cif5 <- timepoints(observed, times = 60)$est["1 1", 1]
-print(c(mean_predicted_cif5 = mean(predicted_cif5), observed_cif5 = observed_cif5))
+observed_cif1 <- timepoints(observed, times = 12)$est["1 1", 1]
+print(c(mean_predicted_cif1 = mean(predicted_cif1), observed_cif1 = observed_cif1))

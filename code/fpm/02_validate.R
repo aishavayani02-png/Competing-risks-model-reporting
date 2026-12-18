@@ -24,13 +24,13 @@ columns <- c("age", "stage", "sex", "regional", "distant", "age1", "age2", "age3
 profiles <- unique(data[columns])
 transitions <- rbind(c(NA, 1, 2), c(NA, NA, NA), c(NA, NA, NA))
 risks <- markov_msm(list(cancer, other), trans = transitions, newdata = profiles,
-                    t = c(0, 5), init = c(1, 0, 0), block.size = 10,
+                    t = c(0, 1), init = c(1, 0, 0), block.size = 10,
                     spline.interpolation = TRUE)
-profiles$predicted_cif5 <- risks$P[2, 2, ]
-data <- merge(data, profiles[c("age", "stage", "sex", "predicted_cif5")],
+profiles$predicted_cif1 <- risks$P[2, 2, ]
+data <- merge(data, profiles[c("age", "stage", "sex", "predicted_cif1")],
               by = c("age", "stage", "sex"), sort = FALSE)
 
 event <- ifelse(data$surv_mm <= 60 & data$status %in% c(1, 2), data$status, 0)
 observed <- cuminc(pmin(data$surv_mm, 60), event)
-observed_cif5 <- timepoints(observed, times = 60)$est["1 1", 1]
-print(c(mean_predicted_cif5 = mean(data$predicted_cif5), observed_cif5 = observed_cif5))
+observed_cif1 <- timepoints(observed, times = 12)$est["1 1", 1]
+print(c(mean_predicted_cif1 = mean(data$predicted_cif1), observed_cif1 = observed_cif1))

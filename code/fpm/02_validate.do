@@ -21,10 +21,10 @@ estimates use "`model_dir'/fpm-other.ster"
 estimates store other
 
 * Both hazards are needed to predict the cancer-death CIF.
-generate prediction_time = 5
+generate prediction_time = 1
 estimates restore cancer
-predict cif5, cif crmodels(cancer other) ///
+predict cif1, cif crmodels(cancer other) ///
     crnames(cancer other) timevar(prediction_time) merge
 
-quietly stpci status, at(5) generate(observed_pseudo5) competingvalues(2)
-summarize cif5_cancer observed_pseudo5
+quietly stpci status, at(1) generate(observed_pseudo1) competingvalues(2)
+summarize cif1_cancer observed_pseudo1
