@@ -1,13 +1,8 @@
 * Fit one cause-specific FPM for each cause of death.
 version 19.0
 clear all
-discard
 set more off
-set type double
 
-* Add separately obtained Stata packages here, if using local copies.
-capture adopath ++ "stata-packages/stpm3"
-capture adopath ++ "stata-packages/standsurv"
 capture mkdir "fits"
 capture mkdir "fits/stata"
 
